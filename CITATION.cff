@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "The Halt Vector: Internalizing a Causal Steering Intervention for Efficient Reasoning"
+abstract: >
+  DeepSeek-R1-Distill-Qwen-7B overthinks: it reaches an internally answerable
+  state (~1650 think-tokens) far earlier than it emits an answer (~3700 median on
+  those same rollouts, a matched 2.24x overshoot).
+  We identify a diff-of-means "halt vector" at layer 18 whose activation-steering
+  acts as a causal stop knob (steering shortens generation monotonically), then
+  internalize that intervention into the weights, training the model to
+  reconstruct the steered activation at its own per-problem answerable point.
+  The result is a hook-free, accuracy-preserving, tunable, transferable self-halt
+  that cuts ~24% of thinking tokens at held accuracy on unseen problems and
+  across benchmarks, learned from 24 training problems.
+type: software
+authors:
+  - family-names: "Jayabahu"
+    given-names: "Dylan"
+    affiliation: "University of Waterloo"
+  - family-names: "Adeleke"
+    given-names: "Tinuade"
+    affiliation: "Independent Researcher"
+license: MIT
+keywords:
+  - reasoning
+  - chain-of-thought
+  - efficient-inference
+  - interpretability
+  - activation-steering
+  - self-halt
+  - LLM
+version: 0.1.0
+date-released: 2026-07-09
+preferred-citation:
+  type: conference-paper
+  title: "The Halt Vector: Internalizing a Causal Steering Intervention for Efficient Reasoning"
+  authors:
+    - family-names: "Jayabahu"
+      given-names: "Dylan"
+      affiliation: "University of Waterloo"
+    - family-names: "Adeleke"
+      given-names: "Tinuade"
+      affiliation: "Independent Researcher"
+  collection-title: "COLM 2026 Workshop on Efficient Reasoning"
+  year: 2026

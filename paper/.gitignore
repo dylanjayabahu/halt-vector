@@ -1,0 +1,16 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.brf
+
+# The compiled paper (main.pdf) IS tracked so the artifact is readable without a TeX toolchain.
+# Rebuild with: latexmk -pdf main.tex
