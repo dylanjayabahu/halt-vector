@@ -43,3 +43,8 @@ preferred-citation:
       affiliation: "Independent Researcher"
   collection-title: "COLM 2026 Workshop on Efficient Reasoning"
   year: 2026
+  url: "https://arxiv.org/abs/2608.28859"
+  identifiers:
+    - type: other
+      value: "arXiv:2608.28859"
+      description: "arXiv preprint"

@@ -85,7 +85,7 @@ for f in tests/test_*.py; do python "$f"; done
 **The Halt Vector: Internalizing a Causal Steering Intervention for Efficient Reasoning.**
 Dylan Jayabahu, Tinuade Adeleke. COLM 2026 Workshop on Efficient Reasoning.
 
-The camera-ready is [`paper/main.pdf`](paper/main.pdf). Model throughout:
+Preprint: [arXiv:2608.28859](https://arxiv.org/abs/2608.28859). The camera-ready is [`paper/main.pdf`](paper/main.pdf). Model throughout:
 `DeepSeek-R1-Distill-Qwen-7B`. If any document here disagrees with the paper, the paper is
 authoritative.
 
