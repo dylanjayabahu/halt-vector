@@ -2,7 +2,7 @@
 
 **Internalizing a causal steering intervention for efficient reasoning.**
 
-Published at the [COLM 2026 Workshop on Efficient Reasoning](https://wdlctc.github.io/efficient-reasoning-2026/).
+Accepted as a **Spotlight** at the [COLM 2026 Workshop on Efficient Reasoning](https://wdlctc.github.io/efficient-reasoning-2026/).
 
 Reasoning models overthink: they reach a correct answer, then re-derive and re-check it for thousands
 more tokens. On `DeepSeek-R1-Distill-Qwen-7B` the gap between *knowing* and *stopping* is large and
@@ -49,7 +49,7 @@ inside the base model's own off-axis dispersion, so the reader is disturbed rath
 out-of-distribution vector, and the model rambles. Reconstructing the **whole steered activation** with off-axis
 dimensions pinned to their natural values hands the reader exactly the vector it responds to, and the
 model halts. That "scalar fails / full-vector reconstruction works" contrast is the intellectual core,
-and it is a reusable recipe for moving other read-then-steer directions into weights.
+and it motivates testing full-vector reconstruction when internalizing other steering directions; it does not establish that scalar objectives fail for every direction.
 
 ## Repository layout
 
@@ -83,7 +83,7 @@ for f in tests/test_*.py; do python "$f"; done
 ## Paper
 
 **The Halt Vector: Internalizing a Causal Steering Intervention for Efficient Reasoning.**
-Dylan Jayabahu, Tinuade Adeleke. COLM 2026 Workshop on Efficient Reasoning.
+Dylan Jayabahu, Tinuade Adeleke. COLM 2026 Workshop on Efficient Reasoning — **Spotlight**.
 
 Preprint: [arXiv:2608.28859](https://arxiv.org/abs/2608.28859). The camera-ready is [`paper/main.pdf`](paper/main.pdf). Model throughout:
 `DeepSeek-R1-Distill-Qwen-7B`. If any document here disagrees with the paper, the paper is
