@@ -241,7 +241,7 @@ MATH500 & $-$20\% & $-$0.4 & $-$54\% & $-$4.0 \\
 % ============================================================
 \section{Scaling and robustness}\label{sec:scaling}
 
-More single-run training \emph{erodes} the halt (150 problems at 12 epochs cut only 0.2\% against 24 problems' 24\%), because the full-trace language-model loss out-competes the reconstruction target with exposure; truncating the traces to counter this is a clean negative, buying length only by spending accuracy (Appendix~\ref{app:truncation}). Since erosion is a single-run effect, we instead average independently-trained 24-problem LoRA bursts in weight space (Table~\ref{tab:burst}): the cut holds flat at 24 to 26\% at held accuracy from 24 up to 144 problems with termination at or above 0.97, so more data is usable safely, as robustness rather than a scaling law, and a TIES-merge check rules out sign cancellation in the linear merge.
+More single-run training \emph{erodes} the halt (150 problems at 12 epochs ran 0.2\% longer than base, against 24 problems' 24\% cut), because the full-trace language-model loss out-competes the reconstruction target with exposure; truncating the traces to counter this is a clean negative, buying length only by spending accuracy (Appendix~\ref{app:truncation}). Since erosion is a single-run effect, we instead average independently-trained 24-problem LoRA bursts in weight space (Table~\ref{tab:burst}): the cut holds flat at 24 to 26\% at held accuracy from 24 up to 144 problems with termination at or above 0.97, so more data is usable safely, as robustness rather than a scaling law, and a TIES-merge check rules out sign cancellation in the linear merge.
 
 % ============================================================
 \section{Comparison to prior methods}\label{sec:comparison}
@@ -663,7 +663,7 @@ Truncating each training trace at \bend removes the erosion that afflicts long s
 adapter (150 problems) & acc & $\Delta$think & closed & acc & $\Delta$think & closed \\
 \midrule
 recon-full, ep4 & 0.792 & $-$19\% & 0.96 & 0.780 & $-$20\% & 0.96 \\
-recon-full, ep12 (erosion) & 0.825 & $-$0.2\% & 0.93 & 0.788 & $-$9\% & 0.96 \\
+recon-full, ep12 (erosion) & 0.825 & $+$0.2\% & 0.93 & 0.788 & $-$9\% & 0.96 \\
 hybrid $\lambda=1$, ep4 & 0.790 & $-$12.6\% & 0.94 & 0.812 & $-$17.8\% & 0.95 \\
 hybrid $\lambda=1$, ep12 & 0.733 & $-$23.1\% & 0.86 & 0.773 & $-$19.9\% & 0.79 \\
 hybrid $\lambda=0$, ep12 (recon off) & 0.802 & $-$0.9\% & 0.92 & 0.773 & $+$1.9\% & 0.89 \\
@@ -673,7 +673,7 @@ hybrid $\lambda=0$, ep12 (recon off) & 0.802 & $-$0.9\% & 0.92 & 0.773 & $+$1.9\
 \label{tab:hardtrunc}
 \end{table}
 
-The $\lambda=0$ control barely cuts, so reconstruction is the load-bearing ingredient; the $\lambda=1$ ep12 arm removes the erosion, at $-$23.1\% where the full recipe fell to $-$0.2\%, but at an 11-point accuracy cost on the holdout. Soft truncation, which down-weights rather than deletes the post-\bend tokens, traces the same frontier (Table~\ref{tab:softtrunc}).
+The $\lambda=0$ control barely cuts, so reconstruction is the load-bearing ingredient; the $\lambda=1$ ep12 arm removes the erosion, at $-$23.1\% where the full recipe ran 0.2\% longer ($+$0.2\%), but at an 11-point accuracy cost on the holdout. Soft truncation, which down-weights rather than deletes the post-\bend tokens, traces the same frontier (Table~\ref{tab:softtrunc}).
 
 \begin{table}[t]
 \centering

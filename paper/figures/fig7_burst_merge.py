@@ -9,7 +9,7 @@ in weight space; n=8, math_verify).
     4    |    96    | 23.8% (0.816)           | 26.1% (0.809)
     5    |   120    | 24.7% (0.805)           | 23.8% (0.810)
     6    |   144    | 24.9% (0.825)           | 26.2% (0.815)
-Reference: the ERODED single run (150 problems, 12 epochs) collapses to 0.2% think-cut
+Reference: the ERODED single run (150 problems, 12 epochs) runs 0.2% LONGER than base, a -0.2% think-cut
 (Sec 7, erosion). Burst-merge stays flat and robust out to 144 problems -- a demonstration
 that more data can be used safely, not a rising scaling law.
 """
@@ -24,7 +24,7 @@ bursts = [1, 2, 3, 4, 5, 6]
 probs = [24, 48, 72, 96, 120, 144]
 holdout = [22.0, 24.2, 24.3, 23.8, 24.7, 24.9]
 amc = [24.2, 26.6, 25.8, 26.1, 23.8, 26.2]
-ERODED = 0.2  # 150-problem single run, 12 epochs
+ERODED = -0.2  # 150-problem single run, 12 epochs; n=4 holdout read, 6631 vs base 6617 think-tokens (0.2% longer)
 
 fig, ax = plt.subplots(figsize=(5.2, 3.2))
 
@@ -36,7 +36,7 @@ ax.plot(bursts, amc, "-s", c=S.OURS_LT, ms=7, zorder=4, label="AMC")
 
 # eroded single-run reference
 ax.axhline(ERODED, ls=(0, (5, 3)), c=S.CTRL, lw=1.6, zorder=3)
-ax.annotate("eroded single run (150 problems, 12 epochs): 0.2%",
+ax.annotate("eroded single run (150 problems, 12 epochs): \u22120.2%",
             (6, ERODED), fontsize=9.5, c=S.CTRL, fontweight="bold",
             ha="right", va="bottom", xytext=(0, 3), textcoords="offset points")
 
