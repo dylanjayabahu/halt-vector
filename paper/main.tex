@@ -241,7 +241,7 @@ MATH500 & $-$20\% & $-$0.4 & $-$54\% & $-$4.0 \\
 % ============================================================
 \section{Scaling and robustness}\label{sec:scaling}
 
-More single-run training \emph{erodes} the halt (150 problems at 12 epochs ran 0.2\% longer than base, against 24 problems' 24\% cut), because the full-trace language-model loss out-competes the reconstruction target with exposure; truncating the traces to counter this is a clean negative, buying length only by spending accuracy (Appendix~\ref{app:truncation}). Since erosion is a single-run effect, we instead average independently-trained 24-problem LoRA bursts in weight space (Table~\ref{tab:burst}): the cut holds flat at 24 to 26\% at held accuracy from 24 up to 144 problems with termination at or above 0.97, so more data is usable safely, as robustness rather than a scaling law, and a TIES-merge check rules out sign cancellation in the linear merge.
+More single-run training \emph{erodes} the halt (150 problems at 12 epochs ran 0.2\% longer than base, against 24 problems' 24\% cut), because the full-trace language-model loss out-competes the reconstruction target with exposure; truncating the traces to counter this is a clean negative, buying length only by spending accuracy (Appendix~\ref{app:truncation}). Since erosion is a single-run effect, we instead average independently-trained 24-problem LoRA bursts in weight space (Table~\ref{tab:burst}): the cut holds flat at 22 to 27\% at held accuracy from 24 up to 144 problems with termination at or above 0.97, so more data is usable safely, as robustness rather than a scaling law, and a TIES-merge check rules out sign cancellation in the linear merge.
 
 % ============================================================
 \section{Comparison to prior methods}\label{sec:comparison}
@@ -848,7 +848,7 @@ bursts & problems & holdout $\Delta$think (acc) & AMC $\Delta$think (acc) & clos
 6 & 144 & $-$24.9\% (0.825) & $-$26.2\% (0.815) & 0.98 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Burst-merge scaling.} Averaging independently-trained 24-problem LoRA bursts in weight space. Think reduction (accuracy in parentheses) holds between 24 and 26\% out to 144 problems, far from the eroded single run.}
+\caption{\textbf{Burst-merge scaling.} Averaging independently-trained 24-problem LoRA bursts in weight space. Think reduction (accuracy in parentheses) holds between 22 and 27\% out to 144 problems, far from the eroded single run.}
 \label{tab:burst}
 \end{table}
 
